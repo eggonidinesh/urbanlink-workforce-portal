@@ -23,8 +23,8 @@ Do this once. It is free.
 ## Start the app
 
 You need [Node.js](https://nodejs.org) 22.13 or later. On a Mac, double-click
-**START-HERE.command**. The first time, it asks for the three Supabase values and
-whether to add demo data. After that it just starts the app.
+**START-HERE.command**. The first time, it asks for the project address, picks up the
+two keys when you copy them in Supabase, and asks whether to add demo data. After that it just starts the app.
 
 On other systems: `npm install`, copy `.env.example` to `.env.local` and fill it in,
 run `npm run seed-demo` or `npm run create-admin -- you@company.com`, then `npm run dev`.
