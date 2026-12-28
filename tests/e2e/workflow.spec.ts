@@ -17,7 +17,7 @@ async function signIn(browser: Browser, name: string): Promise<Page> {
 test("visitors must sign in, and wrong passwords are refused", async ({ page }) => {
   await page.goto("/employees");
   await expect(page).toHaveURL(/\/login\?next=%2Femployees/);
-  await page.getByLabel("Work email").fill("jamie.cole@example.com");
+  await page.getByLabel("Work email").fill("jason.abshire@example.com");
   await page.getByLabel("Password").fill("wrong-password");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByText("The email or password is incorrect.")).toBeVisible();
@@ -25,7 +25,7 @@ test("visitors must sign in, and wrong passwords are refused", async ({ page }) 
 });
 
 test("draft, submit, reject, correct, approve", async ({ browser }) => {
-  const employee = await signIn(browser, "jamie.cole");
+  const employee = await signIn(browser, "jason.abshire");
   await employee.goto("/timesheets/edit");
   const url = employee.url();
 
@@ -52,12 +52,12 @@ test("draft, submit, reject, correct, approve", async ({ browser }) => {
   await expect(employee).toHaveURL(new RegExp(`${sheet}$`)); // locked
 
   // A colleague cannot open it, even with the address.
-  const colleague = await signIn(browser, "riley.park");
+  const colleague = await signIn(browser, "akhila.reddy");
   await colleague.goto(sheet);
   await expect(colleague.getByRole("heading", { name: "Page not found" })).toBeVisible();
   expect((await colleague.request.get(`/api${sheet}/pdf`)).status()).toBe(403);
 
-  const manager = await signIn(browser, "morgan.reed");
+  const manager = await signIn(browser, "basheer.mohammed");
   await expect(manager.getByRole("link", { name: /Notifications, \d+ unread/ })).toBeVisible();
   await manager.goto(sheet);
   await expect(manager.getByText("Under review", { exact: true })).toBeVisible();
@@ -74,8 +74,8 @@ test("draft, submit, reject, correct, approve", async ({ browser }) => {
   await expect(employee).toHaveURL(new RegExp(`${sheet}$`));
 
   await manager.goto("/approvals");
-  await manager.getByRole("checkbox", { name: "Select Jamie Cole" }).first().check();
-  await manager.getByRole("checkbox", { name: "Select Jamie Cole" }).last().check();
+  await manager.getByRole("checkbox", { name: "Select Jason Mckay Abshire" }).first().check();
+  await manager.getByRole("checkbox", { name: "Select Jason Mckay Abshire" }).last().check();
   await manager.getByRole("button", { name: "Approve" }).click();
   await expect(manager.getByText("2 timesheets approved.")).toBeVisible();
   await employee.goto(sheet);
@@ -85,7 +85,7 @@ test("draft, submit, reject, correct, approve", async ({ browser }) => {
 });
 
 test("restricted pages are closed to employees", async ({ browser }) => {
-  const page = await signIn(browser, "jamie.cole");
+  const page = await signIn(browser, "jason.abshire");
   for (const path of ["/employees", "/settings/company", "/reports", "/audit-log", "/approvals", "/setup", "/records"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { name: "You don't have access to that page" })).toBeVisible();
@@ -94,7 +94,7 @@ test("restricted pages are closed to employees", async ({ browser }) => {
 });
 
 test("HR exports payroll and reopens a timesheet", async ({ browser }) => {
-  const page = await signIn(browser, "harper.lane");
+  const page = await signIn(browser, "nikhil.k");
   page.on("dialog", (d) => void d.accept());
   await page.goto("/reports?kind=payroll");
   for (const format of ["xlsx", "csv", "pdf"]) {
@@ -103,7 +103,7 @@ test("HR exports payroll and reopens a timesheet", async ({ browser }) => {
   await page.getByRole("button", { name: "Mark as exported" }).click();
   await expect(page.getByRole("button", { name: "Mark as exported" })).toHaveCount(0);
   await page.goto("/records?status=approved");
-  await page.getByRole("link", { name: "Jamie Cole" }).first().click();
+  await page.getByRole("link", { name: "Jason Mckay Abshire" }).first().click();
   await expect(page.getByText("Exported", { exact: true }).first()).toBeVisible();
   await page.getByLabel("Reason").fill("Wrong project on Tuesday");
   await page.getByRole("button", { name: "Reopen timesheet" }).click();
@@ -111,9 +111,9 @@ test("HR exports payroll and reopens a timesheet", async ({ browser }) => {
 });
 
 test("the audit log records it, and pages work on a phone", async ({ browser }) => {
-  const page = await signIn(browser, "avery.stone");
-  await page.goto("/audit-log?table=timesheets&search=Jamie");
-  await expect(page.getByText(/Harper Lane.*status changed/).first()).toBeVisible();
+  const page = await signIn(browser, "dinesh.eggoni");
+  await page.goto("/audit-log?table=timesheets&search=Jason");
+  await expect(page.getByText(/Nikhil Kurala.*status changed/).first()).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   for (const path of ["/dashboard", "/employees", "/reports", "/approvals", "/settings/permissions"]) {
     await page.goto(path);

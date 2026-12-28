@@ -1,5 +1,7 @@
 # UrbanLink Workforce Portal
 
+**Test website:** https://urbanlink-workforce-portal.vercel.app
+
 Employee timesheets, approvals and reporting for UrbanLink Networks.
 
 - [Architecture and database](docs/ARCHITECTURE.md)
@@ -33,18 +35,21 @@ run `npm run seed-demo` or `npm run create-admin -- you@company.com`, then `npm 
 
 The setup prints one password for every demo login. It is also in `.env.local`.
 
-| Role | Email |
-|---|---|
-| Super Admin | avery.stone@example.com |
-| HR / Admin | harper.lane@example.com |
-| Manager | morgan.reed@example.com |
-| Employee | jamie.cole@example.com |
+| Name | Role | Email |
+|---|---|---|
+| Dinesh Eggoni | Super Admin | dinesh.eggoni@example.com |
+| Basheer Mohammed | Manager | basheer.mohammed@example.com |
+| Nikhil Kurala | HR / Admin | nikhil.k@example.com |
+| Jason Mckay Abshire | Employee | jason.abshire@example.com |
+| Akhila Reddy | Employee | akhila.reddy@example.com |
 
-1. As **Jamie**, open My timesheets, add an entry and submit.
-2. As **Morgan**, open Approvals and reject it with a comment.
-3. As **Jamie**, fix it and submit again. As **Morgan**, approve it.
-4. As **Harper**, open Reports > Approved hours for payroll and download it.
-5. As **Avery**, open the audit log. To see the setup wizard, open `/setup`.
+The email addresses are sign-in names, not real inboxes. Projects and hours are invented.
+
+1. As **Jason**, open My timesheets, add an entry and submit.
+2. As **Basheer**, open Approvals and reject it with a comment.
+3. As **Jason**, fix it and submit again. As **Basheer**, approve it.
+4. As **Nikhil**, open Reports > Approved hours for payroll and download it.
+5. As **Dinesh**, open the audit log. To see the setup wizard, open `/setup`.
 
 Use a private browser window for each person, so they stay signed in separately.
 
