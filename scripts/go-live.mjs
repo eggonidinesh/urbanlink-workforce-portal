@@ -45,9 +45,12 @@ if (deploy.status !== 0) stop(`Publishing failed.\n${output.trim().split("\n").s
 // Several addresses are printed. Show the one that opens without a Vercel account.
 const found = [...new Set(["https://urbanlink-workforce-portal.vercel.app", ...(output.match(/https:\/\/[a-z0-9-]+\.vercel\.app/g) ?? [])])];
 const works = [];
-for (const url of found) {
-  const page = await fetch(`${url}/login`).then(async (r) => (r.ok ? r.text() : "")).catch(() => "");
-  if (page.includes("Sign in to Workforce Portal")) works.push(url);
+for (let attempt = 0; attempt < 12 && !works.length; attempt++) {   // a new address can take a moment to answer
+  if (attempt) await new Promise((resolve) => setTimeout(resolve, 5000));
+  for (const url of found) {
+    const page = await fetch(`${url}/login`).then(async (r) => (r.ok ? r.text() : "")).catch(() => "");
+    if (page.includes("Sign in to Workforce Portal")) works.push(url);
+  }
 }
 const best = works.sort((a, b) => a.length - b.length)[0];
 if (!best) stop(`It was published, but the public address could not be confirmed. Addresses: ${found.join(", ")}`);
