@@ -1,0 +1,33 @@
+# dependencies and build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets: only the template is committed
+.env
+.env.*
+!.env.example
+
+# test output
+coverage/
+playwright-report/
+test-results/
+
+# hosting and local database
+.vercel
+supabase/.temp/
+supabase/.branches/
+
+# real employee files must never be committed
+/private-data/
+
+.DS_Store
+npm-debug.log*
+
+# temporary test bundle
+test-packages.tgz
+
+# this computer's development project address
+supabase/project-url.txt
