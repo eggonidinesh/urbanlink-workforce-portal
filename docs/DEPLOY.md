@@ -2,6 +2,10 @@
 
 Production needs the owner's approval. Nothing here has been done yet.
 
+**Test website:** `GO-LIVE.command` publishes the app on Vercel with the *development*
+database, for trying it with a few people. It is not the production set-up below. Never
+put real employee data in it.
+
 **Cost:** about $45 a month: Supabase Pro from $25, Vercel Pro $20 per developer.
 Supabase's free plan pauses idle projects, and Vercel's free plan is for
 non-commercial use. Check current prices first.
